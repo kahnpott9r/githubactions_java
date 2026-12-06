@@ -58,6 +58,8 @@ jobs:
       # 4. Chạy app Node ở chế độ nền.
       - name: Start Node app
         working-directory: node-app
+        env:
+          PORT: 3001
         run: |
           npm ci --omit=dev
           nohup npm start > ../node-app.log 2>&1 &
